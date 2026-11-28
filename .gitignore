@@ -12,3 +12,7 @@ spike/*-private.csv
 
 # The demo's own budget (node server.js --demo); it starts empty every time
 demo/demo-budget*.csv
+
+# My real budget stays on my computer; budget-data.sample.csv is the made-up one to try
+budget-data.csv
+budget-data.unreadable-*.csv
