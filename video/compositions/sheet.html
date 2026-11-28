@@ -1,0 +1,265 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #1c2b4a; font-family: "Inter", sans-serif; }
+    #s-caption { position: absolute; left: 96px; top: 300px; width: 470px; }
+    .s-cap { position: absolute; left: 0; top: 0; width: 470px; font-family: "Archivo Black", sans-serif; font-size: 78px; line-height: 1.02; letter-spacing: -0.01em; color: #c9a85a; }
+    .s-cap.small { font-size: 60px; }
+    #s-sheet { position: absolute; left: 610px; top: 70px; width: 1310px; height: 1010px; background: #fff; box-shadow: 0 24px 48px rgba(4,10,24,.55); }
+    #s-head { position: absolute; left: 0; top: 0; right: 0; height: 54px; background: #e7ebe3; border-bottom: 2px solid #c9cfc4; display: flex; align-items: center; font-weight: 700; font-size: 28px; color: #18202f; }
+    #s-window { position: absolute; left: 0; top: 54px; right: 0; bottom: 0; overflow: hidden; }
+    #s-scroll { position: absolute; left: 0; top: 0; width: 100%; height: 1500px; }
+    .s-row { position: absolute; left: 0; right: 0; height: 50px; display: flex; align-items: center; border-bottom: 1px solid #dde1d8; font-size: 28px; color: #18202f; white-space: nowrap; }
+    .c-time { width: 300px; padding-left: 18px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #3b4556; }
+    .c-num { width: 190px; text-align: right; padding-right: 22px; font-family: "JetBrains Mono", monospace; font-size: 28px; }
+    .c-desc { flex: 1; padding-left: 18px; overflow: hidden; text-overflow: ellipsis; }
+    #s-head .c-time, #s-head .c-num { font-family: "Inter", sans-serif; font-size: 28px; color: #18202f; }
+    .ring { position: absolute; left: 2px; }
+    .ring rect { fill: none; stroke: #b3322b; stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="sheet" data-width="1920" data-height="1080">
+    <div id="s-sheet" data-layout-allow-overflow>
+      <div id="s-head" data-layout-allow-occlusion><span class="c-time">Огноо</span><span class="c-num">Орлого</span><span class="c-num">Зарлага</span><span class="c-desc">Гүйлгээний утга</span></div>
+      <div id="s-window">
+        <div id="s-scroll">
+      <div class="s-row" id="s-row-0" style="top:0px">
+        <span class="c-time">2026-08-08 09:00</span>
+        <span class="c-num">1 500 000</span>
+        <span class="c-num">0</span>
+        <span class="c-desc">tsalin</span>
+      </div>
+      <div class="s-row" id="s-row-1" style="top:50px">
+        <span class="c-time">2026-08-10 12:30</span>
+        <span class="c-num">0</span>
+        <span class="c-num">42 000</span>
+        <span class="c-desc">CB - POS Purchase CBA Prima.Budapest</span>
+      </div>
+      <div class="s-row" id="s-row-2" style="top:100px">
+        <span class="c-time">2026-08-12 19:45</span>
+        <span class="c-num">0</span>
+        <span class="c-num">28 500</span>
+        <span class="c-desc">P10 - Purchase 1 Нэр/Хаана: 1 - BURGER KING EMKE / BUDAPEST</span>
+      </div>
+      <div class="s-row" id="s-row-3" style="top:150px">
+        <span class="c-time">2026-08-15 10:05</span>
+        <span class="c-num">0</span>
+        <span class="c-num">19 900</span>
+        <span class="c-desc">13148888:POS Normal Purchase</span>
+      </div>
+      <div class="s-row" id="s-row-4" style="top:200px">
+        <span class="c-time">2026-08-18 17:20</span>
+        <span class="c-num">0</span>
+        <span class="c-num">55 300</span>
+        <span class="c-desc">CB - POS Purchase SPAR Market.Budapest</span>
+      </div>
+      <div class="s-row" id="s-row-5" style="top:250px">
+        <span class="c-time">2026-08-21 21:10</span>
+        <span class="c-num">0</span>
+        <span class="c-num">36 000</span>
+        <span class="c-desc">P10 - Purchase 2 Нэр/Хаана: 2 - CINEMA CITY ALLEE / BUDAPEST</span>
+      </div>
+      <div class="s-row" id="s-row-6" style="top:300px">
+        <span class="c-time">2026-08-24 11:00</span>
+        <span class="c-num">0</span>
+        <span class="c-num">300 000</span>
+        <span class="c-desc">EB -Демо найз-д илгээв</span>
+      </div>
+      <div class="s-row" id="s-row-7" style="top:350px">
+        <span class="c-time">2026-08-24 11:00</span>
+        <span class="c-num">0</span>
+        <span class="c-num">100</span>
+        <span class="c-desc">EB -И-БАНК ГҮЙЛГЭЭНИЙ ШИМТГЭЛ</span>
+      </div>
+      <div class="s-row" id="s-row-8" style="top:400px">
+        <span class="c-time">2026-08-28 14:14</span>
+        <span class="c-num">0</span>
+        <span class="c-num">24 000</span>
+        <span class="c-desc">EB -qpay 100000000000001, DEMO0001, 001 00000000</span>
+      </div>
+      <div class="s-row" id="s-row-9" style="top:450px">
+        <span class="c-time">2026-09-05 09:00</span>
+        <span class="c-num">1 500 000</span>
+        <span class="c-num">0</span>
+        <span class="c-desc">tsalin</span>
+      </div>
+      <div class="s-row" id="s-row-10" style="top:500px">
+        <span class="c-time">2026-09-06 13:02</span>
+        <span class="c-num">0</span>
+        <span class="c-num">61 200</span>
+        <span class="c-desc">CB - POS Purchase LIDL Arena.Budapest</span>
+      </div>
+      <div class="s-row" id="s-row-11" style="top:550px">
+        <span class="c-time">2026-09-09 20:31</span>
+        <span class="c-num">0</span>
+        <span class="c-num">33 800</span>
+        <span class="c-desc">P10 - Purchase 3 Нэр/Хаана: 3 - PIZZA ME / BUDAPEST</span>
+      </div>
+      <div class="s-row" id="s-row-12" style="top:600px">
+        <span class="c-time">2026-09-13 16:48</span>
+        <span class="c-num">0</span>
+        <span class="c-num">47 350</span>
+        <span class="c-desc">CB - POS Purchase TESCO Expressz.Budapest</span>
+      </div>
+      <div class="s-row" id="s-row-13" style="top:650px">
+        <span class="c-time">2026-09-17 10:22</span>
+        <span class="c-num">0</span>
+        <span class="c-num">16 850</span>
+        <span class="c-desc">13174303:POS Normal Purchase</span>
+      </div>
+      <div class="s-row" id="s-row-14" style="top:700px">
+        <span class="c-time">2026-09-20 22:05</span>
+        <span class="c-num">0</span>
+        <span class="c-num">41 500</span>
+        <span class="c-desc">P10 - Purchase 4 Нэр/Хаана: 4 - MCDONALDS NYUGATI / BUDAPEST</span>
+      </div>
+      <div class="s-row" id="s-row-15" style="top:750px">
+        <span class="c-time">2026-09-26 18:40</span>
+        <span class="c-num">0</span>
+        <span class="c-num">58 900</span>
+        <span class="c-desc">CB - POS Purchase ALDI Corvin.Budapest</span>
+      </div>
+      <div class="s-row" id="s-row-16" style="top:800px">
+        <span class="c-time">2026-10-03 09:00</span>
+        <span class="c-num">1 500 000</span>
+        <span class="c-num">0</span>
+        <span class="c-desc">tsalin</span>
+      </div>
+      <div class="s-row" id="s-row-17" style="top:850px">
+        <span class="c-time">2026-10-04 12:12</span>
+        <span class="c-num">0</span>
+        <span class="c-num">39 750</span>
+        <span class="c-desc">CB - POS Purchase CBA Prima.Budapest</span>
+      </div>
+      <div class="s-row" id="s-row-18" style="top:900px">
+        <span class="c-time">2026-10-08 19:30</span>
+        <span class="c-num">0</span>
+        <span class="c-num">27 000</span>
+        <span class="c-desc">P10 - Purchase 5 Нэр/Хаана: 5 - KFC BLAHA / BUDAPEST</span>
+      </div>
+      <div class="s-row" id="s-row-19" style="top:950px">
+        <span class="c-time">2026-10-11 15:55</span>
+        <span class="c-num">0</span>
+        <span class="c-num">42 950</span>
+        <span class="c-desc">13174244:POS Normal Purchase</span>
+      </div>
+      <div class="s-row" id="s-row-20" style="top:1000px">
+        <span class="c-time">2026-10-15 11:11</span>
+        <span class="c-num">0</span>
+        <span class="c-num">200 000</span>
+        <span class="c-desc">EB -Демо найз-д илгээв</span>
+      </div>
+      <div class="s-row" id="s-row-21" style="top:1050px">
+        <span class="c-time">2026-10-15 11:11</span>
+        <span class="c-num">0</span>
+        <span class="c-num">100</span>
+        <span class="c-desc">EB -И-БАНК ГҮЙЛГЭЭНИЙ ШИМТГЭЛ</span>
+      </div>
+      <div class="s-row" id="s-row-22" style="top:1100px">
+        <span class="c-time">2026-10-19 17:03</span>
+        <span class="c-num">0</span>
+        <span class="c-num">52 600</span>
+        <span class="c-desc">CB - POS Purchase SPAR Market.Budapest</span>
+      </div>
+      <div class="s-row" id="s-row-23" style="top:1150px">
+        <span class="c-time">2026-10-25 21:47</span>
+        <span class="c-num">0</span>
+        <span class="c-num">30 000</span>
+        <span class="c-desc">P10 - Purchase 6 Нэр/Хаана: 6 - CINEMA CITY MOM PARK / BUDAPEST</span>
+      </div>
+      <div class="s-row" id="s-row-24" style="top:1200px">
+        <span class="c-time">2026-10-30 10:00</span>
+        <span class="c-num">0</span>
+        <span class="c-num">30 250</span>
+        <span class="c-desc">EB -qpay 100000000000002, DEMO0002, ONLINE, online</span>
+      </div>
+      <div class="s-row" id="s-row-25" style="top:1250px">
+        <span class="c-time">2026-11-02 09:00</span>
+        <span class="c-num">1 500 000</span>
+        <span class="c-num">0</span>
+        <span class="c-desc">tsalin</span>
+      </div>
+      <div class="s-row" id="s-row-26" style="top:1300px">
+        <span class="c-time">2026-11-03 13:20</span>
+        <span class="c-num">0</span>
+        <span class="c-num">45 800</span>
+        <span class="c-desc">CB - POS Purchase LIDL Arena.Budapest</span>
+      </div>
+      <div class="s-row" id="s-row-27" style="top:1350px">
+        <span class="c-time">2026-11-05 20:15</span>
+        <span class="c-num">0</span>
+        <span class="c-num">35 500</span>
+        <span class="c-desc">P10 - Purchase 7 Нэр/Хаана: 7 - BURGER KING EMKE / BUDAPEST</span>
+      </div>
+      <div class="s-row" id="s-row-28" style="top:1400px">
+        <span class="c-time">2026-11-06 10:40</span>
+        <span class="c-num">50 000</span>
+        <span class="c-num">0</span>
+        <span class="c-desc">Демо найз-с шилжүүлэв</span>
+      </div>
+      <div class="s-row" id="s-row-29" style="top:1450px">
+        <span class="c-time">2026-11-07 16:25</span>
+        <span class="c-num">0</span>
+        <span class="c-num">59 700</span>
+        <span class="c-desc">70046167:POS Normal Purchase</span>
+      </div>
+      <svg class="ring" id="s-ring-0" style="top:644px" width="1236" height="62" viewBox="0 0 1236 62">
+        <rect x="3" y="3" width="1230" height="56" rx="22" pathLength="1"/>
+      </svg>
+      <svg class="ring" id="s-ring-1" style="top:1044px" width="1236" height="62" viewBox="0 0 1236 62">
+        <rect x="3" y="3" width="1230" height="56" rx="22" pathLength="1"/>
+      </svg>
+      <svg class="ring" id="s-ring-2" style="top:1194px" width="1236" height="62" viewBox="0 0 1236 62">
+        <rect x="3" y="3" width="1230" height="56" rx="22" pathLength="1"/>
+      </svg>
+        </div>
+      </div>
+    </div>
+    <div id="s-caption">
+      <div id="s-cap-1" class="s-cap clip" data-start="0" data-duration="3.7"><span>Your bank sends you this.</span></div>
+      <div id="s-cap-2" class="s-cap small clip" data-start="3.7" data-duration="2.1"><span>30 rows, in tögrög, with shop codes.</span></div>
+      <div id="s-cap-3" class="s-cap small clip" data-start="5.8" data-duration="3.2"><span>Which of it is food, in forints?</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+    
+    
+    
+    tl.fromTo("#s-row-4", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.150);
+    tl.fromTo("#s-row-5", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.195);
+    tl.fromTo("#s-row-6", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.240);
+    tl.fromTo("#s-row-7", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.285);
+    tl.fromTo("#s-row-8", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.330);
+    tl.fromTo("#s-row-9", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.375);
+    tl.fromTo("#s-row-10", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.420);
+    tl.fromTo("#s-row-11", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.465);
+    tl.fromTo("#s-row-12", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.510);
+    tl.fromTo("#s-row-13", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.555);
+    tl.fromTo("#s-row-14", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.600);
+    tl.fromTo("#s-row-15", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.645);
+    tl.fromTo("#s-row-16", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.690);
+    tl.fromTo("#s-row-17", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.735);
+    tl.fromTo("#s-row-18", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.780);
+    tl.fromTo("#s-row-19", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.825);
+    tl.fromTo("#s-row-20", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.870);
+    tl.fromTo("#s-row-21", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.915);
+    tl.fromTo("#s-row-22", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 0.960);
+    tl.fromTo("#s-row-23", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.005);
+    tl.fromTo("#s-row-24", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.050);
+    tl.fromTo("#s-row-25", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.095);
+    tl.fromTo("#s-row-26", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.140);
+    tl.fromTo("#s-row-27", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.185);
+    tl.fromTo("#s-row-28", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.230);
+    tl.fromTo("#s-row-29", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.275);
+    tl.fromTo("#s-scroll", {y: 0}, {y: -568, duration: 1.7, ease: "power2.inOut"}, 2.0);
+    tl.fromTo("#s-cap-1 span", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 0.05);
+    tl.fromTo("#s-cap-2 span", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, 3.7);
+    tl.fromTo("#s-cap-3 span", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, 5.8);
+    tl.fromTo("#s-ring-0 rect", {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 0.45, ease: "power2.out"}, 6.00);
+    tl.fromTo("#s-ring-1 rect", {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 0.45, ease: "power2.out"}, 6.35);
+    tl.fromTo("#s-ring-2 rect", {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 0.45, ease: "power2.out"}, 6.70);
+    tl.fromTo("#s-sheet", {x: 0, y: 0, scale: 1, opacity: 1, filter: "blur(0px)"}, {x: -790, y: 180, scale: 0.42, opacity: 0.2, filter: "blur(6px)", duration: 0.5, ease: "power3.in", transformOrigin: "0% 0%"}, 8.5);
+    tl.fromTo("#s-caption", {opacity: 1}, {opacity: 0, duration: 0.2, ease: "power3.in"}, 8.3);
+    window.__timelines["sheet"] = tl;
+  </script>
+</template>

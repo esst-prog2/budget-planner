@@ -1,0 +1,301 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #1c2b4a; font-family: "Inter", sans-serif; }
+    #o-panel { position: absolute; left: 80px; top: 300px; width: 600px; height: 250px; overflow: hidden; background: #fff; box-shadow: 0 24px 48px rgba(4,10,24,.55); }
+    #o-panel img { display: block; width: 600px; height: auto; margin-top: -300px; }
+    #o-stamp { position: absolute; left: 150px; top: 140px; padding: 14px 22px; border: 4px solid #5b3f8c; border-radius: 14px; box-shadow: inset 0 0 0 5px #1c2b4a, inset 0 0 0 7px #5b3f8c; background: #1c2b4a; color: #b9a6e0; font-family: "Archivo Black", sans-serif; text-align: center; }
+    #o-stamp .rate { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 34px; }
+    #o-stamp .day { font-size: 28px; letter-spacing: 0.08em; margin-top: 4px; }
+    .col-head { position: absolute; top: 160px; width: 224px; color: #eef0ea; font-family: "Archivo Black", sans-serif; font-size: 30px; }
+    .col-head b { display: block; height: 6px; margin-top: 10px; }
+    .col-total { position: absolute; top: 676px; width: 224px; color: #eef0ea; font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 30px; border-top: 2px solid rgba(238,240,234,.5); padding-top: 10px; }
+    .slip { position: absolute; width: 224px; height: 44px; background: #eef0ea; color: #18202f; font-family: "JetBrains Mono", monospace; font-size: 28px; box-shadow: 0 6px 14px rgba(4,10,24,.35); }
+    .slip i { position: absolute; left: 10px; top: 16px; width: 12px; height: 12px; }
+    .slip span { position: absolute; left: 32px; top: 4px; white-space: nowrap; }
+    #o-cap, #o-cap-2, #o-cap-3 { position: absolute; left: 96px; top: 900px; width: 1700px; color: #eef0ea; font-family: "Inter", sans-serif; font-weight: 600; font-size: 40px; }
+    #o-cap-2, #o-cap-3 { z-index: 5; left: 0; top: 872px; width: 1920px; height: 208px; padding: 28px 96px 0; background: #1c2b4a; }
+    #o-report { position: absolute; left: 402px; top: 96px; width: 1116px; transform-origin: 50% 0%; }
+    #o-report-card { padding: 14px; background: #fff; box-shadow: 0 24px 48px rgba(4,10,24,.55); }
+    #o-report-card img { display: block; width: 1088px; height: auto; }
+  </style>
+  <div id="root" data-composition-id="sort" data-width="1920" data-height="1080">
+    <div id="o-board">
+      <div id="o-panel" data-layout-allow-overflow><img src="assets/import-status.png" alt="The app's Import a bank statement panel: Read 30 transactions (2026-08 to 2026-11)"></div>
+      <div id="o-stamp"><div class="rate">1 ₮ = 0.0937 Ft</div><div class="day">28 NOV 2026</div></div>
+      
+      <div class="col-head" id="head-food" style="left:700px"><span>Food</span><b style="background:#2f6b4f"></b></div>
+      <div class="col-total" id="total-food" style="left:700px">0 Ft</div>
+      <div class="col-head" id="head-goingOut" style="left:944px"><span>Going out</span><b style="background:#5b3f8c"></b></div>
+      <div class="col-total" id="total-goingOut" style="left:944px">0 Ft</div>
+      <div class="col-head" id="head-unknown" style="left:1188px"><span>Unknown</span><b style="background:#eef0ea"></b></div>
+      <div class="col-total" id="total-unknown" style="left:1188px">0 Ft</div>
+      <div class="col-head" id="head-other" style="left:1432px"><span>Other</span><b style="background:#aab6ca"></b></div>
+      <div class="col-total" id="total-other" style="left:1432px">0 Ft</div>
+      <div class="col-head" id="head-apart" style="left:1676px"><span>Not spending</span><b style="background:#c9a85a"></b></div>
+      <div class="col-total" id="total-apart" style="left:1676px">0 Ft</div>
+      
+      <div class="slip" id="slip-0" style="left:1676px;top:236px">
+        <i style="background:#c9a85a"></i>
+        <span class="mnt">1 500 000 ₮</span><span class="huf">140 606 Ft</span>
+      </div>
+      <div class="slip" id="slip-1" style="left:700px;top:236px">
+        <i style="background:#2f6b4f"></i>
+        <span class="mnt">42 000 ₮</span><span class="huf">3 937 Ft</span>
+      </div>
+      <div class="slip" id="slip-2" style="left:944px;top:236px">
+        <i style="background:#5b3f8c"></i>
+        <span class="mnt">28 500 ₮</span><span class="huf">2 672 Ft</span>
+      </div>
+      <div class="slip" id="slip-3" style="left:1188px;top:236px">
+        <i style="background:#eef0ea"></i>
+        <span class="mnt">19 900 ₮</span><span class="huf">1 865 Ft</span>
+      </div>
+      <div class="slip" id="slip-4" style="left:700px;top:288px">
+        <i style="background:#2f6b4f"></i>
+        <span class="mnt">55 300 ₮</span><span class="huf">5 184 Ft</span>
+      </div>
+      <div class="slip" id="slip-5" style="left:944px;top:288px">
+        <i style="background:#5b3f8c"></i>
+        <span class="mnt">36 000 ₮</span><span class="huf">3 375 Ft</span>
+      </div>
+      <div class="slip" id="slip-6" style="left:1676px;top:288px">
+        <i style="background:#c9a85a"></i>
+        <span class="mnt">300 000 ₮</span><span class="huf">28 121 Ft</span>
+      </div>
+      <div class="slip" id="slip-7" style="left:1432px;top:236px">
+        <i style="background:#aab6ca"></i>
+        <span class="mnt">100 ₮</span><span class="huf">9 Ft</span>
+      </div>
+      <div class="slip" id="slip-8" style="left:1188px;top:288px">
+        <i style="background:#eef0ea"></i>
+        <span class="mnt">24 000 ₮</span><span class="huf">2 250 Ft</span>
+      </div>
+      <div class="slip" id="slip-9" style="left:1676px;top:340px">
+        <i style="background:#c9a85a"></i>
+        <span class="mnt">1 500 000 ₮</span><span class="huf">140 606 Ft</span>
+      </div>
+      <div class="slip" id="slip-10" style="left:700px;top:340px">
+        <i style="background:#2f6b4f"></i>
+        <span class="mnt">61 200 ₮</span><span class="huf">5 737 Ft</span>
+      </div>
+      <div class="slip" id="slip-11" style="left:944px;top:340px">
+        <i style="background:#5b3f8c"></i>
+        <span class="mnt">33 800 ₮</span><span class="huf">3 168 Ft</span>
+      </div>
+      <div class="slip" id="slip-12" style="left:700px;top:392px">
+        <i style="background:#2f6b4f"></i>
+        <span class="mnt">47 350 ₮</span><span class="huf">4 438 Ft</span>
+      </div>
+      <div class="slip" id="slip-13" style="left:1188px;top:340px">
+        <i style="background:#eef0ea"></i>
+        <span class="mnt">16 850 ₮</span><span class="huf">1 579 Ft</span>
+      </div>
+      <div class="slip" id="slip-14" style="left:944px;top:392px">
+        <i style="background:#5b3f8c"></i>
+        <span class="mnt">41 500 ₮</span><span class="huf">3 890 Ft</span>
+      </div>
+      <div class="slip" id="slip-15" style="left:700px;top:444px">
+        <i style="background:#2f6b4f"></i>
+        <span class="mnt">58 900 ₮</span><span class="huf">5 521 Ft</span>
+      </div>
+      <div class="slip" id="slip-16" style="left:1676px;top:392px">
+        <i style="background:#c9a85a"></i>
+        <span class="mnt">1 500 000 ₮</span><span class="huf">140 606 Ft</span>
+      </div>
+      <div class="slip" id="slip-17" style="left:700px;top:496px">
+        <i style="background:#2f6b4f"></i>
+        <span class="mnt">39 750 ₮</span><span class="huf">3 726 Ft</span>
+      </div>
+      <div class="slip" id="slip-18" style="left:944px;top:444px">
+        <i style="background:#5b3f8c"></i>
+        <span class="mnt">27 000 ₮</span><span class="huf">2 531 Ft</span>
+      </div>
+      <div class="slip" id="slip-19" style="left:1188px;top:392px">
+        <i style="background:#eef0ea"></i>
+        <span class="mnt">42 950 ₮</span><span class="huf">4 026 Ft</span>
+      </div>
+      <div class="slip" id="slip-20" style="left:1676px;top:444px">
+        <i style="background:#c9a85a"></i>
+        <span class="mnt">200 000 ₮</span><span class="huf">18 748 Ft</span>
+      </div>
+      <div class="slip" id="slip-21" style="left:1432px;top:288px">
+        <i style="background:#aab6ca"></i>
+        <span class="mnt">100 ₮</span><span class="huf">9 Ft</span>
+      </div>
+      <div class="slip" id="slip-22" style="left:700px;top:548px">
+        <i style="background:#2f6b4f"></i>
+        <span class="mnt">52 600 ₮</span><span class="huf">4 931 Ft</span>
+      </div>
+      <div class="slip" id="slip-23" style="left:944px;top:496px">
+        <i style="background:#5b3f8c"></i>
+        <span class="mnt">30 000 ₮</span><span class="huf">2 812 Ft</span>
+      </div>
+      <div class="slip" id="slip-24" style="left:1188px;top:444px">
+        <i style="background:#eef0ea"></i>
+        <span class="mnt">30 250 ₮</span><span class="huf">2 836 Ft</span>
+      </div>
+      <div class="slip" id="slip-25" style="left:1676px;top:496px">
+        <i style="background:#c9a85a"></i>
+        <span class="mnt">1 500 000 ₮</span><span class="huf">140 606 Ft</span>
+      </div>
+      <div class="slip" id="slip-26" style="left:700px;top:600px">
+        <i style="background:#2f6b4f"></i>
+        <span class="mnt">45 800 ₮</span><span class="huf">4 293 Ft</span>
+      </div>
+      <div class="slip" id="slip-27" style="left:944px;top:548px">
+        <i style="background:#5b3f8c"></i>
+        <span class="mnt">35 500 ₮</span><span class="huf">3 328 Ft</span>
+      </div>
+      <div class="slip" id="slip-28" style="left:1676px;top:548px">
+        <i style="background:#c9a85a"></i>
+        <span class="mnt">50 000 ₮</span><span class="huf">4 687 Ft</span>
+      </div>
+      <div class="slip" id="slip-29" style="left:1188px;top:496px">
+        <i style="background:#eef0ea"></i>
+        <span class="mnt">59 700 ₮</span><span class="huf">5 596 Ft</span>
+      </div>
+    </div>
+    <div id="o-cap" class="clip" data-start="1.0" data-duration="7.8"><span>What the import does, slowed down.</span></div>
+    <div id="o-report" data-hold><div id="o-report-card"><img src="assets/report.png" alt="The app's monthly report, August to November 2026"></div></div>
+    <div id="o-cap-2" class="clip" data-start="9.5" data-duration="2.6"><span>The real report, month by month, in forints.</span></div>
+    <div id="o-cap-3" class="clip" data-start="12.2" data-duration="3.6"><span>37 767 Ft of food since August. From one Excel file.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const counters = { food: {v: 0}, goingOut: {v: 0}, unknown: {v: 0}, other: {v: 0}, apart: {v: 0} };
+    const group = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009");
+    function show(key) { document.getElementById("total-" + key).textContent = group(counters[key].v) + " Ft"; }
+    tl.fromTo("#o-panel", {scale: 0.9, opacity: 0.45, filter: "blur(6px)"}, {scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 0);
+    tl.fromTo("#o-stamp", {scale: 1.25, opacity: 0, rotation: -5}, {scale: 1, opacity: 1, rotation: -5, duration: 0.25, ease: "power4.out"}, 0.75);
+    tl.fromTo(".col-head", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.06}, 0.9);
+    tl.fromTo(".col-total", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "none"}, 1.1);
+    tl.fromTo("#o-cap span", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, 1.0);
+    tl.fromTo("#slip-0", {x: -1388, y: 242, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 1.30);
+    tl.fromTo("#slip-0 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 1.60);
+    tl.fromTo("#slip-0 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.60);
+    tl.to(counters.apart, {v: 140606, duration: 0.3, ease: "power2.out", onUpdate: () => show("apart")}, 1.90);
+    tl.fromTo("#slip-1", {x: -412, y: 242, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 1.49);
+    tl.fromTo("#slip-1 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 1.79);
+    tl.fromTo("#slip-1 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.79);
+    tl.to(counters.food, {v: 3937, duration: 0.3, ease: "power2.out", onUpdate: () => show("food")}, 2.09);
+    tl.fromTo("#slip-2", {x: -656, y: 242, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 1.68);
+    tl.fromTo("#slip-2 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 1.98);
+    tl.fromTo("#slip-2 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 1.98);
+    tl.to(counters.goingOut, {v: 2672, duration: 0.3, ease: "power2.out", onUpdate: () => show("goingOut")}, 2.28);
+    tl.fromTo("#slip-3", {x: -900, y: 242, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 1.87);
+    tl.fromTo("#slip-3 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 2.17);
+    tl.fromTo("#slip-3 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 2.17);
+    tl.to(counters.unknown, {v: 1865, duration: 0.3, ease: "power2.out", onUpdate: () => show("unknown")}, 2.47);
+    tl.fromTo("#slip-4", {x: -412, y: 190, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 2.06);
+    tl.fromTo("#slip-4 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 2.36);
+    tl.fromTo("#slip-4 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 2.36);
+    tl.to(counters.food, {v: 9121, duration: 0.3, ease: "power2.out", onUpdate: () => show("food")}, 2.66);
+    tl.fromTo("#slip-5", {x: -656, y: 190, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 2.25);
+    tl.fromTo("#slip-5 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 2.55);
+    tl.fromTo("#slip-5 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 2.55);
+    tl.to(counters.goingOut, {v: 6046, duration: 0.3, ease: "power2.out", onUpdate: () => show("goingOut")}, 2.85);
+    tl.fromTo("#slip-6", {x: -1388, y: 190, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 2.44);
+    tl.fromTo("#slip-6 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 2.74);
+    tl.fromTo("#slip-6 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 2.74);
+    tl.to(counters.apart, {v: 168728, duration: 0.3, ease: "power2.out", onUpdate: () => show("apart")}, 3.04);
+    tl.fromTo("#slip-7", {x: -1144, y: 242, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 2.63);
+    tl.fromTo("#slip-7 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 2.93);
+    tl.fromTo("#slip-7 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 2.93);
+    tl.to(counters.other, {v: 9, duration: 0.3, ease: "power2.out", onUpdate: () => show("other")}, 3.23);
+    tl.fromTo("#slip-8", {x: -900, y: 190, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 2.82);
+    tl.fromTo("#slip-8 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 3.12);
+    tl.fromTo("#slip-8 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 3.12);
+    tl.to(counters.unknown, {v: 4115, duration: 0.3, ease: "power2.out", onUpdate: () => show("unknown")}, 3.42);
+    tl.fromTo("#slip-9", {x: -1388, y: 138, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 3.01);
+    tl.fromTo("#slip-9 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 3.31);
+    tl.fromTo("#slip-9 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 3.31);
+    tl.to(counters.apart, {v: 309334, duration: 0.3, ease: "power2.out", onUpdate: () => show("apart")}, 3.61);
+    tl.fromTo("#slip-10", {x: -412, y: 138, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 3.20);
+    tl.fromTo("#slip-10 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 3.50);
+    tl.fromTo("#slip-10 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 3.50);
+    tl.to(counters.food, {v: 14857, duration: 0.3, ease: "power2.out", onUpdate: () => show("food")}, 3.80);
+    tl.fromTo("#slip-11", {x: -656, y: 138, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 3.39);
+    tl.fromTo("#slip-11 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 3.69);
+    tl.fromTo("#slip-11 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 3.69);
+    tl.to(counters.goingOut, {v: 9214, duration: 0.3, ease: "power2.out", onUpdate: () => show("goingOut")}, 3.99);
+    tl.fromTo("#slip-12", {x: -412, y: 86, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 3.58);
+    tl.fromTo("#slip-12 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 3.88);
+    tl.fromTo("#slip-12 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 3.88);
+    tl.to(counters.food, {v: 19296, duration: 0.3, ease: "power2.out", onUpdate: () => show("food")}, 4.18);
+    tl.fromTo("#slip-13", {x: -900, y: 138, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 3.77);
+    tl.fromTo("#slip-13 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 4.07);
+    tl.fromTo("#slip-13 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 4.07);
+    tl.to(counters.unknown, {v: 5695, duration: 0.3, ease: "power2.out", onUpdate: () => show("unknown")}, 4.37);
+    tl.fromTo("#slip-14", {x: -656, y: 86, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 3.96);
+    tl.fromTo("#slip-14 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 4.26);
+    tl.fromTo("#slip-14 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 4.26);
+    tl.to(counters.goingOut, {v: 13105, duration: 0.3, ease: "power2.out", onUpdate: () => show("goingOut")}, 4.56);
+    tl.fromTo("#slip-15", {x: -412, y: 34, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 4.15);
+    tl.fromTo("#slip-15 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 4.45);
+    tl.fromTo("#slip-15 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 4.45);
+    tl.to(counters.food, {v: 24817, duration: 0.3, ease: "power2.out", onUpdate: () => show("food")}, 4.75);
+    tl.fromTo("#slip-16", {x: -1388, y: 86, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 4.34);
+    tl.fromTo("#slip-16 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 4.64);
+    tl.fromTo("#slip-16 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 4.64);
+    tl.to(counters.apart, {v: 449940, duration: 0.3, ease: "power2.out", onUpdate: () => show("apart")}, 4.94);
+    tl.fromTo("#slip-17", {x: -412, y: -18, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 4.53);
+    tl.fromTo("#slip-17 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 4.83);
+    tl.fromTo("#slip-17 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 4.83);
+    tl.to(counters.food, {v: 28543, duration: 0.3, ease: "power2.out", onUpdate: () => show("food")}, 5.13);
+    tl.fromTo("#slip-18", {x: -656, y: 34, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 4.72);
+    tl.fromTo("#slip-18 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 5.02);
+    tl.fromTo("#slip-18 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 5.02);
+    tl.to(counters.goingOut, {v: 15635, duration: 0.3, ease: "power2.out", onUpdate: () => show("goingOut")}, 5.32);
+    tl.fromTo("#slip-19", {x: -900, y: 86, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 4.91);
+    tl.fromTo("#slip-19 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 5.21);
+    tl.fromTo("#slip-19 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 5.21);
+    tl.to(counters.unknown, {v: 9721, duration: 0.3, ease: "power2.out", onUpdate: () => show("unknown")}, 5.51);
+    tl.fromTo("#slip-20", {x: -1388, y: 34, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 5.10);
+    tl.fromTo("#slip-20 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 5.40);
+    tl.fromTo("#slip-20 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 5.40);
+    tl.to(counters.apart, {v: 468688, duration: 0.3, ease: "power2.out", onUpdate: () => show("apart")}, 5.70);
+    tl.fromTo("#slip-21", {x: -1144, y: 190, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 5.29);
+    tl.fromTo("#slip-21 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 5.59);
+    tl.fromTo("#slip-21 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 5.59);
+    tl.to(counters.other, {v: 19, duration: 0.3, ease: "power2.out", onUpdate: () => show("other")}, 5.89);
+    tl.fromTo("#slip-22", {x: -412, y: -70, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 5.48);
+    tl.fromTo("#slip-22 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 5.78);
+    tl.fromTo("#slip-22 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 5.78);
+    tl.to(counters.food, {v: 33474, duration: 0.3, ease: "power2.out", onUpdate: () => show("food")}, 6.08);
+    tl.fromTo("#slip-23", {x: -656, y: -18, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 5.67);
+    tl.fromTo("#slip-23 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 5.97);
+    tl.fromTo("#slip-23 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 5.97);
+    tl.to(counters.goingOut, {v: 18448, duration: 0.3, ease: "power2.out", onUpdate: () => show("goingOut")}, 6.27);
+    tl.fromTo("#slip-24", {x: -900, y: 34, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 5.86);
+    tl.fromTo("#slip-24 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 6.16);
+    tl.fromTo("#slip-24 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 6.16);
+    tl.to(counters.unknown, {v: 12556, duration: 0.3, ease: "power2.out", onUpdate: () => show("unknown")}, 6.46);
+    tl.fromTo("#slip-25", {x: -1388, y: -18, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 6.05);
+    tl.fromTo("#slip-25 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 6.35);
+    tl.fromTo("#slip-25 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 6.35);
+    tl.to(counters.apart, {v: 609294, duration: 0.3, ease: "power2.out", onUpdate: () => show("apart")}, 6.65);
+    tl.fromTo("#slip-26", {x: -412, y: -122, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 6.24);
+    tl.fromTo("#slip-26 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 6.54);
+    tl.fromTo("#slip-26 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 6.54);
+    tl.to(counters.food, {v: 37767, duration: 0.3, ease: "power2.out", onUpdate: () => show("food")}, 6.84);
+    tl.fromTo("#slip-27", {x: -656, y: -70, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 6.43);
+    tl.fromTo("#slip-27 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 6.73);
+    tl.fromTo("#slip-27 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 6.73);
+    tl.to(counters.goingOut, {v: 21775, duration: 0.3, ease: "power2.out", onUpdate: () => show("goingOut")}, 7.03);
+    tl.fromTo("#slip-28", {x: -1388, y: -70, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 6.62);
+    tl.fromTo("#slip-28 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 6.92);
+    tl.fromTo("#slip-28 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 6.92);
+    tl.to(counters.apart, {v: 613981, duration: 0.3, ease: "power2.out", onUpdate: () => show("apart")}, 7.22);
+    tl.fromTo("#slip-29", {x: -900, y: -18, scale: 0.7, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 6.81);
+    tl.fromTo("#slip-29 .mnt", {opacity: 1}, {opacity: 0, duration: 0.12, ease: "none"}, 7.11);
+    tl.fromTo("#slip-29 .huf", {opacity: 0}, {opacity: 1, duration: 0.12, ease: "none"}, 7.11);
+    tl.to(counters.unknown, {v: 18152, duration: 0.3, ease: "power2.out", onUpdate: () => show("unknown")}, 7.41);
+    tl.fromTo("#o-board", {opacity: 1, filter: "blur(0px)", scale: 1}, {opacity: 0, filter: "blur(10px)", scale: 0.96, duration: 0.4, ease: "power3.in", transformOrigin: "50% 40%"}, 8.8);
+    tl.fromTo("#o-report", {y: 80, opacity: 0, filter: "blur(8px)", scale: 1}, {y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.7, ease: "expo.out"}, 9.0);
+    tl.fromTo("#o-cap-2 span", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, 9.5);
+    tl.to("#o-report", {scale: 1.35, x: 0, y: 20, duration: 0.6, ease: "power2.inOut"}, 11.9);
+    tl.fromTo("#o-cap-3 span", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, 12.2);
+    tl.to("#o-report", {opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in"}, 15.65);
+    window.__timelines["sort"] = tl;
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #1c2b4a; font-family: "Inter", sans-serif; }
+    #e-stamp { position: absolute; left: 50%; top: 210px; width: 1160px; margin-left: -580px; padding: 36px 0; border: 6px solid #c9a85a; border-radius: 22px; box-shadow: inset 0 0 0 8px #1c2b4a, inset 0 0 0 11px #c9a85a; text-align: center; color: #c9a85a; font-family: "Archivo Black", sans-serif; font-size: 96px; letter-spacing: 0.02em; white-space: nowrap; }
+    #e-sub { position: absolute; left: 0; right: 0; top: 500px; text-align: center; color: #eef0ea; font-weight: 600; font-size: 44px; }
+    #e-cmd { position: absolute; left: 50%; top: 610px; width: 760px; margin-left: -380px; padding: 22px 0; background: #142039; border-radius: 10px; text-align: center; color: #eef0ea; font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 40px; }
+    #e-url { position: absolute; left: 0; right: 0; top: 740px; text-align: center; color: #c9a85a; font-weight: 600; font-size: 40px; }
+    #e-note { position: absolute; left: 0; right: 0; top: 850px; text-align: center; color: #aab6ca; font-size: 28px; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="e-stamp">BUDGET PLANNER</div>
+    <div id="e-sub">Every tögrög, euro and dollar, counted in forints.</div>
+    <div id="e-cmd">node server.js --demo</div>
+    <div id="e-url">esst-prog2.github.io/budget-planner</div>
+    <div id="e-note">Sample statement: made up, in a real Mongolian bank's format.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e-stamp", {scale: 1.25, opacity: 0, rotation: -3}, {scale: 1, opacity: 1, rotation: -2, duration: 0.28, ease: "power4.out"}, 0.15);
+    tl.fromTo("#e-sub", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 0.8);
+    tl.fromTo("#e-cmd", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 1.3);
+    tl.fromTo("#e-url", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 1.7);
+    tl.fromTo("#e-note", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "none"}, 2.1);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

@@ -665,6 +665,33 @@ h3 {
   color: var(--on-cover-soft);
 }
 
+/* ---------- The 30-second video ---------- */
+
+.film {
+  max-width: 1180px;
+  margin: 0 auto clamp(56px, 8vw, 112px);
+}
+
+.film__frame {
+  margin: 0;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: var(--cover-deep);
+  box-shadow: 0 28px 56px -20px rgba(4, 10, 24, 0.8);
+}
+
+.film figcaption {
+  margin-top: 0.8rem;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--on-cover-soft);
+}
+
 /* ---------- Residence card ---------- */
 
 .card-section {

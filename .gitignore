@@ -16,3 +16,8 @@ demo/demo-budget*.csv
 # My real budget stays on my computer; budget-data.sample.csv is the made-up one to try
 budget-data.csv
 budget-data.unreadable-*.csv
+
+# HyperFrames working files and renders (the published video is docs/video/)
+video/.hyperframes/
+video/renders/
+video/node_modules/
